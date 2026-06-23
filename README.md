@@ -26,9 +26,9 @@ Antes de começar, certifique-se de ter o [Node.js](https://nodejs.org/) instala
    [http://localhost:5173](http://localhost:5173)
 ---
 
-5. **Dados para login**
-   E-mail: admin@sistema.com
-   Senha: admin123
+5. **Dados para login** <br>
+   E-mail: admin@sistema.com <br>
+   Senha: admin123 <br>
 ---
 
 **Nota:** Lembre-se de que o back-end da aplicação deve estar rodando (geralmente na porta 3000) para que a comunicação com a API (como rotas de login) funcione corretamente.
