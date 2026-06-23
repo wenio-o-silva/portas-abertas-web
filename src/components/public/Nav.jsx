@@ -34,6 +34,12 @@ export function Nav() {
           }}>Como funciona</a>
           <Link className="nav-cta" to="/cadastrar">{I.plus({ size: 17 })} Cadastrar instituição</Link>
         </nav>
+
+        <div style={{ marginLeft: '32px', paddingLeft: '32px', borderLeft: '2px solid #e2e8f0', display: 'flex', alignItems: 'center' }}>
+          <Link to="/admin/login" style={{ color: '#94a3b8', fontSize: '12px', fontWeight: 700, textDecoration: 'none', textTransform: 'uppercase', letterSpacing: '0.05em', display: 'flex', alignItems: 'center', gap: '6px' }}>
+            {I.lock({ size: 14 })} Admin
+          </Link>
+        </div>
       </div>
     </header>
   );

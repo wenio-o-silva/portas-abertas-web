@@ -1,5 +1,5 @@
 import React, { useState, useContext } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { Icons as I } from '../../../components/Icons';
 import { Button, Field, Input } from '../../../components/UI';
 import { BrandMark } from '../../../components/AdminLayout';
@@ -88,6 +88,9 @@ export function Login() {
 
       {/* Form */}
       <div className="login-form-wrap">
+        <Link to="/" style={{ position: 'absolute', top: '32px', left: '32px', display: 'inline-flex', alignItems: 'center', gap: '8px', color: '#ffdf29', textDecoration: 'none', fontSize: '18px', fontWeight: 600, zIndex: 10 }}>
+          {I.arrowLeft({ size: 16 })} Voltar para o início
+        </Link>
         <form className="login-form" onSubmit={submit}>
           <span className="login-sticker">Acesso restrito</span>
 
