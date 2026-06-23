@@ -1,219 +1,144 @@
-import React, { useState } from 'react';
+import React, { useState, useContext } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { useAuth } from '../../../hooks/useAuth'; 
+import { Icons as I } from '../../../components/Icons';
+import { Button, Field, Input } from '../../../components/UI';
+import { BrandMark } from '../../../components/AdminLayout';
+import { AuthContext } from '../../../contexts/AuthContext';
 
-import { Header } from '../../../components/layout/Header';
+const ArrowR = I.arrowRight || I.chevRight;
 
-export const Login = () => {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [error, setError] = useState('');
-  const [isLoading, setIsLoading] = useState(false);
-  
-  const { signIn } = useAuth();
+const Sparkle = ({ c }) => (
+  <svg viewBox="0 0 100 100" fill="none" stroke={c} strokeWidth="11" strokeLinecap="round">
+    <line x1="50" y1="6" x2="50" y2="94" /><line x1="6" y1="50" x2="94" y2="50" />
+    <line x1="19" y1="19" x2="81" y2="81" /><line x1="81" y1="19" x2="19" y2="81" />
+  </svg>
+);
+const ArrowDoodle = ({ c }) => (
+  <svg viewBox="0 0 140 70" fill="none" stroke={c} strokeWidth="9" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M8 40 C 40 8, 80 8, 120 34" /><path d="M98 18 L126 32 L108 56" />
+  </svg>
+);
+
+export function Login() {
+  const [email, setEmail] = useState("");
+  const [pass, setPass] = useState("");
+  const [show, setShow] = useState(false);
+  const [err, setErr] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const { signIn } = useContext(AuthContext);
   const navigate = useNavigate();
 
-  const handleSubmit = async (e) => {
+  async function submit(e) {
     e.preventDefault();
-    setError('');
-    setIsLoading(true);
+    setErr("");
+    if (!email.trim() || !pass.trim()) { setErr("Preencha e-mail e senha para continuar."); return; }
+    setLoading(true);
 
     try {
-      await signIn(email.trim(), password.trim());
-      navigate('/');
-    } catch (err) {
-      console.error(err);
-      setError('Credenciais inválidas. Tente novamente.');
+      await signIn(email.trim().toLowerCase(), pass);
+      navigate('/admin/dashboard');
+    } catch (error) {
+      setErr("E-mail ou senha inválidos. Verifique e tente novamente.");
     } finally {
-      setIsLoading(false);
+      setLoading(false);
     }
-  };
+  }
+
+  const POINTS = [
+    { ic: I.building, t: "Catálogo de instituições" },
+    { ic: I.checkCircle, t: "Moderação de cadastros" },
+    { ic: I.inbox, t: "Solicitações da comunidade" },
+  ];
 
   return (
-    <div style={styles.page}>
-        <Header />
-        
-        <div style={styles.backButtonContainer}>
-          <Link to="/" style={styles.backButton}>
-            <img 
-              src="/arrow_icon_white.png" 
-              alt="Seta voltar" 
-              style={styles.backIcon} 
-            />
-            <span style={styles.backButtonText}>Voltar para Área Pública</span>
-          </Link>
+    <div className="login">
+      {/* graphic layer */}
+      <div className="login-deco" aria-hidden="true">
+        <span className="d-sq" /><span className="d-circ" />
+        <span className="d-star"><Sparkle c="#FFDF29" /></span>
+        <span className="d-star2"><Sparkle c="#BE97EB" /></span>
+        <span className="d-arrow"><ArrowDoodle c="#FFDF29" /></span>
+      </div>
+
+      {/* Poster panel */}
+      <section className="login-art" aria-hidden="true">
+        <div className="login-art-inner">
+          <div className="poster-top">
+            <span className="poster-logo"><img src="/logo-portas.png" alt="" draggable="false" /></span>
+            <span className="poster-badge">Painel administrativo</span>
+          </div>
+
+          <h1 className="poster-title">
+            <span className="pt-line">Portas</span>
+            <span className="pt-line out">Abertas</span>
+          </h1>
+
+          <p className="poster-lead">Catálogo e gestão de instituições voltadas ao neurodesenvolvimento — norte do Paraná.</p>
+
+          <ul className="poster-points">
+            {POINTS.map((p, i) => (
+              <li key={i}><span className="pp-ico">{p.ic({ size: 18 })}</span>{p.t}</li>
+            ))}
+          </ul>
+
+          <div className="poster-foot"><span className="pf-tick">UTFPR</span> · Projeto de Extensão · 2026</div>
         </div>
+      </section>
 
-        <div style={styles.container}>
-            <div style={styles.card}>
-                <h2 style={styles.title}>Acesso Administrativo</h2>
+      {/* Form */}
+      <div className="login-form-wrap">
+        <Link to="/" style={{ position: 'absolute', top: '32px', left: '32px', display: 'inline-flex', alignItems: 'center', gap: '8px', color: '#ffdf29', textDecoration: 'none', fontSize: '18px', fontWeight: 600, zIndex: 10 }}>
+          {I.arrowLeft({ size: 16 })} Voltar para o início
+        </Link>
+        <form className="login-form" onSubmit={submit}>
+          <span className="login-sticker">Acesso restrito</span>
 
-                <form onSubmit={handleSubmit} style={styles.form}>
-                    <div style={styles.inputGroup}>
-                        <label htmlFor="email" style={styles.label}>E-mail Institucional:</label>
-                        <input 
-                            type="email" 
-                            id="email" 
-                            placeholder="Ex: portasabertas@alunos.utfpr.edu.br"
-                            value={email}
-                            onChange={(e) => setEmail(e.target.value)}
-                            required
-                            style={styles.input}
-                        />
-                    </div>
+          <div className="login-mobile-brand"><BrandMark size={48} /></div>
 
-                    <div style={styles.inputGroup}>
-                        <label htmlFor="password" style={styles.label}>Senha:</label>
-                        <input 
-                            type="password" 
-                            id="password" 
-                            placeholder="**********"
-                            value={password}
-                            onChange={(e) => setPassword(e.target.value)}
-                            required
-                            style={styles.input}
-                        />
-                    </div>
+          <div className="login-eyebrow">{I.lock({ size: 14 })} Entrada da equipe</div>
+          <h2>Entrar no painel</h2>
+          <p className="login-lead">Use suas credenciais de administrador para acessar a gestão.</p>
 
-                    {error && <p style={styles.errorText}>{error}</p>}
-
-                    <button type="submit" disabled={isLoading} style={styles.button}>
-                        {isLoading ? 'Entrando...' : 'Login'}
-                    </button>
-                </form>
+          {err && (
+            <div className="login-alert" role="alert">
+              {I.alert({ size: 18 })}<span>{err}</span>
             </div>
-        </div>
+          )}
+
+          <Field label="E-mail" required>
+            <Input type="email" value={email} icon={I.mail} autoComplete="username"
+              onChange={(e) => setEmail(e.target.value)} placeholder="voce@portasabertas.org" />
+          </Field>
+
+          <Field label="Senha" required>
+            <div className="input-icon">
+              {I.lock({ size: 18 })}
+              <input className="input" style={{ paddingLeft: 44, paddingRight: 46 }} type={show ? "text" : "password"}
+                value={pass} autoComplete="current-password" onChange={(e) => setPass(e.target.value)} placeholder="••••••••" />
+              <button type="button" className="pass-toggle" onClick={() => setShow(!show)} aria-label={show ? "Ocultar senha" : "Mostrar senha"}>
+                {(show ? I.eyeOff : I.eye)({ size: 18 })}
+              </button>
+            </div>
+          </Field>
+
+          <div className="login-row">
+            <label className="check-inline">
+              <input type="checkbox" defaultChecked /> <span>Manter conectado</span>
+            </label>
+            <a href="#" className="linklike" onClick={(e) => e.preventDefault()}>Esqueci minha senha</a>
+          </div>
+
+          <Button variant="primary" type="submit" className="btn-block login-submit" iconR={ArrowR} disabled={loading}>
+            {loading ? "Entrando…" : "Entrar no painel"}
+          </Button>
+
+          <div className="login-note">
+            {I.shield({ size: 15 })}
+            <span>Acesso restrito à equipe do projeto. Novos administradores são cadastrados internamente.</span>
+          </div>
+        </form>
+      </div>
     </div>
   );
-};
-
-const styles = {
-  page: {
-    backgroundColor: '#1D1D1D',
-    minHeight: '100vh',
-    display: 'flex',
-    flexDirection: 'column'
-  },
-  container: {
-    display: 'flex',
-    justifyContent: 'center',
-    alignItems: 'center',
-    flex: 1,
-    backgroundColor: '#1D1D1D',
-    paddingBottom: 'clamp(2rem, 5vw, 4rem)'
-  },
-  card: {
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'center',
-    padding: 'clamp(15px, 1.04vw, 20px)',
-    backgroundColor: 'rgba(255, 223, 41, 0.30)',
-    border: '5px solid #FFDF29',
-    borderRadius: '30px 0px 30px 0px',
-    width: 'clamp(320px, 35.83vw, 688px)',
-    minHeight: 'clamp(400px, 29.1vw, 559px)',
-    boxSizing: 'border-box'
-  },
-  title: {
-    color: '#FAF6FE',
-    textAlign: 'center',
-    fontSize: '41px', 
-    fontFamily: '"Montserrat", sans-serif',
-    fontWeight: '500',
-    lineHeight: '41px',
-    display: 'flex',
-    justifyContent: 'center',
-    alignItems: 'center',
-    wordWrap: 'break-word',
-    width: '100%',
-    height: 'clamp(64px, 6.6vw, 128px)',
-    margin: '0 0 clamp(10px, 1.04vw, 20px) 0'
-  },
-  form: {
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'center',
-    gap: 'clamp(10px, 1.04vw, 20px)',
-    width: '100%'
-  },
-  inputGroup: {
-    display: 'flex',
-    flexDirection: 'column',
-    width: 'clamp(280px, 28.43vw, 546px)',
-    gap: '0.3rem'
-  },
-  label: {
-    color: '#FAF6FE',
-    fontFamily: '"Montserrat", sans-serif',
-    fontWeight: '700',
-    fontSize: '16px',
-    lineHeight: '24px'
-  },
-  input: {
-    width: '100%',
-    height: 'clamp(44px, 3.43vw, 66px)',
-    padding: 'clamp(10px, 0.78vw, 15px) clamp(15px, 1.56vw, 30px)',
-    backgroundColor: '#D9D9D9',
-    border: '1px solid #FAF6FE',
-    fontSize: '1rem',
-    fontFamily: '"Montserrat", sans-serif',
-    fontWeight: '700',
-    color: 'rgba(0, 0, 0, 0.60)',
-    outline: 'none',
-    boxSizing: 'border-box'
-  },
-  button: {
-    display: 'flex',
-    justifyContent: 'center',
-    alignItems: 'center',
-    width: 'clamp(200px, 21.14vw, 406px)',
-    height: 'clamp(44px, 3.43vw, 66px)',
-    backgroundColor: '#FFDF29',
-    color: '#000000',
-    border: '1px solid #000000',
-    fontSize: '1rem',
-    fontFamily: '"Montserrat", sans-serif',
-    fontWeight: '800',
-    cursor: 'pointer',
-    marginTop: '0.5rem',
-    boxSizing: 'border-box'
-  },
-  errorText: {
-    color: '#FF6B6B',
-    fontSize: '0.875rem',
-    textAlign: 'center',
-    margin: '0'
-  },
-  backButtonContainer: {
-    width: '100%',
-    display: 'flex',
-    justifyContent: 'flex-start',
-    paddingLeft: 'clamp(20px, 14.94vw, 287px)',
-    paddingTop: 'clamp(20px, 2.23vw, 100px)',
-    paddingBottom: 'clamp(10px, 1.04vw, 20px)',
-    boxSizing: 'border-box'
-  },
-  backButton: {
-    display: 'inline-flex',
-    alignItems: 'center',
-    gap: 'clamp(5px, 0.52vw, 10px)',
-    padding: '10px',
-    backgroundColor: 'rgba(255, 223, 41, 0.30)',
-    border: '1px solid #FFDF29',
-    boxShadow: '3px 3px 0px #FFDF29',
-    textDecoration: 'none',
-    cursor: 'pointer'
-  },
-  backIcon: {
-    height: '1rem',
-    width: 'auto'
-  },
-  backButtonText: {
-    color: '#FAF6FE',
-    fontSize: '1rem',
-    fontFamily: '"Montserrat", sans-serif',
-    fontWeight: '700',
-    lineHeight: '1.5rem',
-    margin: '0'
-  }
-};
+}

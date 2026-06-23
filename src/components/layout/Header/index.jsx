@@ -24,19 +24,24 @@ export const Header = () => {
           <Link to="/quem-somos" style={styles.navLink}>Quem Somos</Link>
         </nav>
 
-        <Link to="/cadastro" style={styles.buttonLink}>
-          <button style={styles.button}>
-            <img 
-              src="/arrow_icon_black.png" 
-              alt="Seta" 
-              style={styles.buttonIcon} 
-            />
-            <div style={styles.buttonText}>
-              <span>Cadastrar uma</span>
-              <span>Instituição</span>
-            </div>
-          </button>
-        </Link>
+        <div style={styles.actionGroup}>
+          <Link to="/admin/login" style={styles.adminLink}>
+            Admin
+          </Link>
+          <Link to="/cadastro" style={styles.buttonLink}>
+            <button style={styles.button}>
+              <img 
+                src="/arrow_icon_black.png" 
+                alt="Seta" 
+                style={styles.buttonIcon} 
+              />
+              <div style={styles.buttonText}>
+                <span>Cadastrar uma</span>
+                <span>Instituição</span>
+              </div>
+            </button>
+          </Link>
+        </div>
       </div>
     </header>
   );
@@ -82,6 +87,21 @@ const styles = {
     fontSize: 'clamp(14px, 1.04vw, 20px)',
     fontFamily: '"Montserrat", sans-serif',
     transition: 'opacity 0.2s ease-in-out'
+  },
+  actionGroup: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: 'clamp(15px, 2vw, 30px)'
+  },
+  adminLink: {
+    color: '#FAF6FE',
+    textDecoration: 'none',
+    fontWeight: '700',
+    fontSize: 'clamp(12px, 0.9vw, 16px)',
+    fontFamily: '"Montserrat", sans-serif',
+    border: '1px solid #FAF6FE',
+    padding: 'clamp(6px, 0.5vw, 8px) clamp(12px, 1vw, 16px)',
+    transition: 'all 0.2s ease-in-out',
   },
   buttonLink: {
     textDecoration: 'none',
