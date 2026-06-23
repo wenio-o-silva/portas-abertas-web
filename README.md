@@ -28,3 +28,52 @@ Antes de começar, certifique-se de ter o [Node.js](https://nodejs.org/) instala
 ---
 
 **Nota:** Lembre-se de que o back-end da aplicação deve estar rodando (geralmente na porta 3000) para que a comunicação com a API (como rotas de login) funcione corretamente.
+
+## Arquitetura do Projeto
+
+```text
+src/
+├── assets/
+│   ├── images/
+│   └── styles/
+├── components/
+│   ├── common/
+│   │   ├── Button/
+│   │   ├── Input/
+│   │   └── Modal/
+│   ├── layout/
+│   │   ├── Header/
+│   │   ├── Footer/
+│   │   └── AdminSidebar/
+│   └── features/
+│       ├── InstitutionCard/
+│       └── SearchFilter/
+├── contexts/
+│   └── AuthContext.js
+├── hooks/
+│   └── useAuth.js
+├── pages/
+│   ├── public/
+│   │   ├── Home/
+│   │   ├── InstitutionsList/
+│   │   ├── InstitutionDetails/
+│   │   └── RegistrationRequest/
+│   └── admin/
+│       ├── Login/
+│       ├── Dashboard/
+│       ├── ManageInstitutions/
+│       ├── EditInstitution/
+│       ├── ManageUsers/
+│       └── ManageRequests/
+├── routes/
+│   ├── index.js
+│   ├── PublicRoutes.js
+│   └── PrivateRoutes.js
+├── services/
+│   ├── api.js
+│   ├── authService.js
+│   └── institutionService.js
+└── utils/
+    ├── formatters.js
+    └── validators.js
+```
