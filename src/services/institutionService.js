@@ -18,6 +18,34 @@ export const institutionService = {
     throw new Error('Instituição não encontrada');
   },
 
+  // Busca todas as instituições públicas ativas
+  getAllPublic: async (servico) => {
+    const url = servico ? `/instituicoes?servico=${encodeURIComponent(servico)}` : '/instituicoes';
+    const response = await api.get(url);
+    // the route GET /instituicoes returns an array directly
+    return response.data;
+  },
+
+  // Busca uma instituição ativa por UUID (acesso público)
+  getByUuidPublic: async (uuid) => {
+    const response = await api.get(`/instituicao/uuid/${uuid}`);
+    if (response.data && response.data.response && response.data.response.length > 0) {
+      return response.data.response[0];
+    }
+    throw new Error('Instituição não encontrada');
+  },
+
+  // Busca instituições por cidade ou cidade + serviço (filtro público)
+  getByCityPublic: async (cidade, servico) => {
+    if (servico) {
+      const response = await api.get(`/instituicoes/filtro?cidade=${encodeURIComponent(cidade)}&servico=${encodeURIComponent(servico)}`);
+      return response.data;
+    } else {
+      const response = await api.get(`/instituicoes/cidade/${encodeURIComponent(cidade)}`);
+      return response.data;
+    }
+  },
+
   // Cria uma nova instituição
   create: async (data) => {
     const response = await api.post('/instituicao', data);

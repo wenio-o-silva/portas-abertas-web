@@ -1,10 +1,10 @@
 import React, { useContext } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { PrivateRoutes } from './PrivateRoutes';
+import { PublicRoutes } from './PublicRoutes';
 import { AdminLayout } from '../components/AdminLayout';
 import { AuthContext } from '../contexts/AuthContext';
 
-import { Home } from '../pages/public/Home';
 import { Login } from '../pages/admin/Login';
 
 // Placeholders for components that will be migrated soon
@@ -23,7 +23,8 @@ export const AppRoutes = () => {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<Home />} />
+        {PublicRoutes}
+        
         <Route path="/admin/login" element={<Login />} />
         
         <Route element={<PrivateRoutes />}>
